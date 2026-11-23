@@ -12,25 +12,47 @@ public class MobileTokenManager(TrainingDayContext context) : IMobileTokenManage
 {
     public async Task RegisterAsync(FirebaseTokenDto firebaseToken, CancellationToken token)
     {
-        var existing = await context.MobileTokens.FirstOrDefaultAsync(item => item.Token == firebaseToken.Token, token);
-        if (existing != null)
+        if (await TryUpdateExistingAsync(firebaseToken, token))
         {
-            existing.Language = firebaseToken.Language;
-            existing.Zone = firebaseToken.Zone;
-            existing.LastSend = DateTime.UtcNow;
-        }
-        else
-        {
-            context.MobileTokens.Add(new MobileToken
-            {
-                Token = firebaseToken.Token,
-                Zone = firebaseToken.Zone,
-                Language = firebaseToken.Language,
-                LastSend = DateTime.UtcNow
-            });
+            return;
         }
 
+        var added = context.MobileTokens.Add(new MobileToken
+        {
+            Token = firebaseToken.Token,
+            Zone = firebaseToken.Zone,
+            Language = firebaseToken.Language,
+            LastSend = DateTime.UtcNow
+        });
+
+        try
+        {
+            await context.SaveChangesAsync(token);
+        }
+        catch (DbUpdateException)
+        {
+            // A concurrent request inserted the same token first (unique index on Token): update that row instead.
+            added.State = EntityState.Detached;
+            if (!await TryUpdateExistingAsync(firebaseToken, token))
+            {
+                throw;
+            }
+        }
+    }
+
+    private async Task<bool> TryUpdateExistingAsync(FirebaseTokenDto firebaseToken, CancellationToken token)
+    {
+        var existing = await context.MobileTokens.FirstOrDefaultAsync(item => item.Token == firebaseToken.Token, token);
+        if (existing is null)
+        {
+            return false;
+        }
+
+        existing.Language = firebaseToken.Language;
+        existing.Zone = firebaseToken.Zone;
+        existing.LastSend = DateTime.UtcNow;
         await context.SaveChangesAsync(token);
+        return true;
     }
 
     public async Task<Result> RecordActionAsync(MobileActionDto action, CancellationToken token)
@@ -72,6 +94,30 @@ public class MobileTokenManager(TrainingDayContext context) : IMobileTokenManage
         }
 
         var tokens = await query.ToListAsync(token);
+        return [.. tokens.Select(item => item.ToModel())];
+    }
+
+    public async Task<IReadOnlyList<string>> GetZonesAsync(CancellationToken token)
+    {
+        return await context.MobileTokens.AsNoTracking()
+            .Select(item => item.Zone)
+            .Distinct()
+            .ToListAsync(token);
+    }
+
+    public async Task<IReadOnlyList<MobileTokenModel>> GetWithoutWeightSinceAsync(IReadOnlyCollection<string> zones, DateTime sinceUtc, CancellationToken token)
+    {
+        var tokens = await context.MobileTokens.AsNoTracking()
+            .Where(item => zones.Contains(item.Zone) && item.LastBodyControlDateTime <= sinceUtc)
+            .ToListAsync(token);
+        return [.. tokens.Select(item => item.ToModel())];
+    }
+
+    public async Task<IReadOnlyList<MobileTokenModel>> GetWithoutWorkoutSinceAsync(IReadOnlyCollection<string> zones, DateTime sinceUtc, CancellationToken token)
+    {
+        var tokens = await context.MobileTokens.AsNoTracking()
+            .Where(item => zones.Contains(item.Zone) && item.LastWorkoutDateTime <= sinceUtc)
+            .ToListAsync(token);
         return [.. tokens.Select(item => item.ToModel())];
     }
 

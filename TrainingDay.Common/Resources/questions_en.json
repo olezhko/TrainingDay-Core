@@ -44,6 +44,7 @@
       {"answer": "Pull-up bar", "option": "PullUpBar"},
       {"answer": "Machines", "option": "Machines"},
       {"answer": "Bench", "option": "Bench"},
+      {"answer": "Resistance band", "option": "ResistanceBand"},
       {"answer": "Yoga mat", "option": "YogaMat"},
       {"answer": "Bodyweight", "option": "Bodyweight"}
     ]

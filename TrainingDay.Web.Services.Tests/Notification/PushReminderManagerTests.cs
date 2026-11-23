@@ -1,8 +1,9 @@
+using TrainingDay.Web.Services.MobileTokens.Models;
 using TrainingDay.Web.Services.Notification;
 
 namespace TrainingDay.Web.Services.Tests.Notification
 {
-    public class ScopedProcessingServiceTests
+    public class PushReminderManagerTests
     {
         private static readonly TimeSpan EightAm = new(8, 0, 0);
 
@@ -16,7 +17,7 @@ namespace TrainingDay.Web.Services.Tests.Notification
         [InlineData("2026-10-16 22:59:30", "2026-10-16 23:00:30", 9, true)]   // local day is ahead of the UTC day
         public void IsTimeReached_DetectsSendTimeInWindow(string fromUtc, string toUtc, int zoneHours, bool expected)
         {
-            var result = ScopedProcessingService.IsTimeReached(
+            var result = PushReminderManager.IsTimeReached(
                 DateTime.Parse(fromUtc), DateTime.Parse(toUtc), TimeSpan.FromHours(zoneHours), EightAm);
 
             Assert.Equal(expected, result);
@@ -31,7 +32,7 @@ namespace TrainingDay.Web.Services.Tests.Notification
         [InlineData("", 3, 0)]
         public void ParseOrDefault_ParsesSignedZones(string zone, int expectedHours, int expectedMinutes)
         {
-            var result = ScopedProcessingService.ParseOrDefault(zone);
+            var result = PushReminderManager.ParseOrDefault(zone);
 
             Assert.Equal(new TimeSpan(expectedHours, expectedMinutes, 0), result);
         }
@@ -47,13 +48,42 @@ namespace TrainingDay.Web.Services.Tests.Notification
             for (var i = 0; i < 24 * 60; i++)
             {
                 var from = start.AddMinutes(i);
-                if (ScopedProcessingService.IsTimeReached(from, from.AddMinutes(1), zone, EightAm))
+                if (PushReminderManager.IsTimeReached(from, from.AddMinutes(1), zone, EightAm))
                 {
                     fired++;
                 }
             }
 
             Assert.Equal(1, fired);
+        }
+
+        [Theory]
+        [InlineData("ru-RU", "ru")]
+        [InlineData("de", "de")]
+        [InlineData(" en-US ", "en")]
+        [InlineData("", "")]
+        [InlineData(null, "")]
+        [InlineData("not a culture!", "")]   // used to throw and abort the whole run
+        public void ToLanguageCode_NeverThrows(string? language, string expected)
+        {
+            var token = new MobileTokenModel { Token = "token", Language = language!, Zone = "+03:00" };
+
+            Assert.Equal(expected, token.ToLanguageCode());
+        }
+
+        [Theory]
+        [InlineData("ru", "Вы давно не выполняли тренировку. Может сегодня тот день?")]
+        [InlineData("fr", "You have not implemented a workout for a long time. Maybe today is that day?")] // unsupported language → English
+        [InlineData("", "You have not implemented a workout for a long time. Maybe today is that day?")]
+        public void Localizer_FallsBackToEnglish(string culture, string expected)
+        {
+            Assert.Equal(expected, new PushMessageLocalizer().Get(culture, PushMessageLocalizer.WorkoutMessage));
+        }
+
+        [Fact]
+        public void Localizer_UnknownKey_ReturnsNull()
+        {
+            Assert.Null(new PushMessageLocalizer().Get("en", "NoSuchKey"));
         }
     }
 }

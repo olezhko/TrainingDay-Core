@@ -89,6 +89,15 @@ public class TrainingDayContext : IdentityDbContext<MobileUser, IdentityRole<Gui
             .HasIndex(item => item.Token)
             .IsUnique();
 
+        // One row per device: duplicates made every reminder arrive twice. FCM tokens are ~160 characters.
+        modelBuilder.Entity<MobileToken>()
+            .Property(item => item.Token)
+            .HasMaxLength(255);
+
+        modelBuilder.Entity<MobileToken>()
+            .HasIndex(item => item.Token)
+            .IsUnique();
+
         modelBuilder.Entity<RefreshToken>()
             .HasOne(item => item.User)
             .WithMany(item => item.RefreshTokens)

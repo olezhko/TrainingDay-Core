@@ -44,6 +44,7 @@
       {"answer": "Турник", "option": "PullUpBar"},
       {"answer": "Тренажеры", "option": "Machines"},
       {"answer": "Скамья", "option": "Bench"},
+      {"answer": "Эспандер", "option": "ResistanceBand"},
       {"answer": "Коврик для йоги", "option": "YogaMat"},
       {"answer": "Собственный вес", "option": "Bodyweight"}
     ]

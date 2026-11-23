@@ -14,6 +14,7 @@ public enum ExerciseTags
     [Description("Растяжка", "Flexibility", "Flexibility")] Flexibility,
     [Description("Тренажер", "Machine", "Maschine")] MachineExist,
     [Description("Турник", "Pull-up bar", "Klimmzugstange")] PullUpBarExist,
+    [Description("Эспандер", "Resistance band", "Widerstandsband")] ResistanceBandExist,
 }
 
 public enum MusclesEnum

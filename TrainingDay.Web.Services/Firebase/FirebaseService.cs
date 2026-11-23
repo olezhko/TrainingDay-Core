@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using TrainingDay.Common.Communication;
+using TrainingDay.Web.Data.Results;
 
 namespace TrainingDay.Web.Services.Firebase
 {
@@ -14,7 +15,7 @@ namespace TrainingDay.Web.Services.Firebase
 			_logger = logger;
         }
 
-        public async Task<FirebaseMessagingException> SendMessage(string token, string title, string body, string type, PushNotificationItem pushData = null)
+        public async Task<Result> SendMessageAsync(string token, string title, string body, string type, PushNotificationItem pushData = null)
         {
 	        var data = new Dictionary<string, string>
 	        {
@@ -39,20 +40,20 @@ namespace TrainingDay.Web.Services.Firebase
                 await FirebaseMessaging.DefaultInstance.SendAsync(message);
 
                 _logger.LogInformation($"SendNotification {token} {type} {body}");
+                return Result.Success();
             }
-            catch (FirebaseMessagingException ex)
+            catch (FirebaseMessagingException ex) when (ex.MessagingErrorCode is MessagingErrorCode.Unregistered or MessagingErrorCode.SenderIdMismatch)
             {
-                return ex;
+                return FirebaseErrors.TokenUnregistered;
             }
 			catch (Exception exp)
             {
                 _logger.LogError(exp.ToString());
+                return FirebaseErrors.SendFailed;
             }
-
-            return null;
         }
 
-        public async Task SendGroupMessage(List<string> tokens, string title, string body, string type, PushNotificationItem pushData)
+        public async Task SendGroupMessageAsync(List<string> tokens, string title, string body, string type, PushNotificationItem pushData)
         {
 	        var data = new Dictionary<string, string>
 	        {

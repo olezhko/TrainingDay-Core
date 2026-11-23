@@ -3,16 +3,21 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
-import { Editor, NgxEditorModule, Toolbar, Validators as EditorValidators } from 'ngx-editor';
+import { DEFAULT_TOOLBAR, Editor, NgxEditorModule, Toolbar, ToolbarCustomMenuItem, Validators as EditorValidators } from 'ngx-editor';
 import { BackendService } from '../../../services/backend/backend.service';
 import { Router, ActivatedRoute  } from '@angular/router';
 import { BlogPostEditViewModel } from 'src/app/data/blog/blog-preview.model';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { DEFAULT_CONTENT_CULTURE, toBlogCultureId } from 'src/app/services/culture/content-culture';
+import { blogEditorSchema, COLOR_PRESETS } from './blog-editor-schema';
+import { tableMenu, tablePlugins } from './blog-editor-tables';
+import { clearFormattingMenu, fontFamilyMenu, fontSizeMenu } from './blog-editor-formatting';
+import { EditorMenuItemsComponent } from './editor-menu-items.component';
 
 @Component({
   selector: 'app-blog-edit',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, NgxEditorModule, MatSnackBarModule],
+  imports: [CommonModule, ReactiveFormsModule, NgxEditorModule, MatSnackBarModule, EditorMenuItemsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './blog-edit.component.html',
   styleUrls: ['./blog-edit.component.css']
@@ -40,6 +45,20 @@ export class BlogEditComponent implements OnInit, OnDestroy {
     ['text_color', 'background_color'],
     ['align_left', 'align_center', 'align_right', 'align_justify'],
   ];
+  /** Colour picker palette; only these colours have CSS classes, so they survive on the public page. */
+  readonly colorPresets = COLOR_PRESETS;
+  /** ngx-editor's default toolbar; the extra items below are rendered through customMenuRef. */
+  readonly editorToolbar: Toolbar = DEFAULT_TOOLBAR;
+  /** Preview editor: font family/size and clear formatting. */
+  readonly previewMenuItems: ToolbarCustomMenuItem[] = [fontFamilyMenu, fontSizeMenu, clearFormattingMenu];
+  /** Content editor: the same plus table buttons. */
+  readonly contentMenuItems: ToolbarCustomMenuItem[] = [...this.previewMenuItems, tableMenu];
+
+  // Matches BlogsCultureTypes on the server (1 = English, 2 = Russian).
+  readonly cultures = [
+    { id: toBlogCultureId('en'), name: 'English' },
+    { id: toBlogCultureId('ru'), name: 'Русский' },
+  ];
 
   availableTags: string[] = [];
   filteredTags: string[] = [];
@@ -48,8 +67,8 @@ export class BlogEditComponent implements OnInit, OnDestroy {
   editorContent!: Editor;
 
   ngOnInit(): void {
-    this.editorPreview = new Editor();
-    this.editorContent = new Editor();
+    this.editorPreview = new Editor({ schema: blogEditorSchema });
+    this.editorContent = new Editor({ schema: blogEditorSchema, plugins: tablePlugins() });
     this.initializeForm();
     const id = this.route.snapshot.paramMap.get('id');
     this.id = id ? Number(id) : 0;
@@ -59,7 +78,7 @@ export class BlogEditComponent implements OnInit, OnDestroy {
   initializeForm(): void {
     this.blogForm = this.fb.group({
       id: [null],
-      cultureId: [null],
+      cultureId: [toBlogCultureId(DEFAULT_CONTENT_CULTURE), [Validators.required]],
       blogId: [null],
       title: ['', [Validators.required, Validators.maxLength(200)]],
       description: ['', [EditorValidators.required()]],

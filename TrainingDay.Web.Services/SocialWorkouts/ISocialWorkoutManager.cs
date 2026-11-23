@@ -16,4 +16,8 @@ public interface ISocialWorkoutManager
 
     /// <summary>Fails with <see cref="SocialWorkoutErrors.LikeNotFound"/>.</summary>
     Task<Result> UnlikeAsync(Guid userId, int socialWorkoutId, CancellationToken token);
+
+    /// <summary>Counts one 'Add To My Workouts' click and returns the new total.
+    /// Fails with <see cref="SocialWorkoutErrors.NotFound"/>.</summary>
+    Task<Result<int>> RegisterAddedToWorkoutsAsync(int socialWorkoutId, CancellationToken token);
 }

@@ -42,7 +42,11 @@
 
     <div class="form-group">
       <label>Preview</label>
-      <ngx-editor-menu [editor]="editorPreview"> </ngx-editor-menu>
+      <ngx-editor-menu [editor]="editorPreview" [toolbar]="editorToolbar" [colorPresets]="colorPresets"
+                       [customMenuRef]="previewExtraMenu"> </ngx-editor-menu>
+      <ng-template #previewExtraMenu>
+        <app-editor-menu-items [editor]="editorPreview" [items]="previewMenuItems"></app-editor-menu-items>
+      </ng-template>
       <ngx-editor [editor]="editorPreview" formControlName="description">
       </ngx-editor>
       <div *ngIf="blogForm.get('description')?.invalid && blogForm.get('description')?.touched" class="error-message">
@@ -52,7 +56,11 @@
 
     <div class="form-group">
       <label>Content</label>
-      <ngx-editor-menu [editor]="editorContent"> </ngx-editor-menu>
+      <ngx-editor-menu [editor]="editorContent" [toolbar]="editorToolbar" [colorPresets]="colorPresets"
+                       [customMenuRef]="contentExtraMenu"> </ngx-editor-menu>
+      <ng-template #contentExtraMenu>
+        <app-editor-menu-items [editor]="editorContent" [items]="contentMenuItems"></app-editor-menu-items>
+      </ng-template>
       <ngx-editor [editor]="editorContent" formControlName="view">
       </ngx-editor>
       <div *ngIf="blogForm.get('view')?.invalid && blogForm.get('view')?.touched" class="error-message">
@@ -62,11 +70,9 @@
 
     <div class="form-group">
       <label for="cultureId">Culture</label>
-      <input type="text"
-             id="cultureId"
-             formControlName="cultureId"
-             class="form-control"
-             [value]="blogForm.get('cultureId')?.value">
+      <select id="cultureId" formControlName="cultureId" class="form-control">
+        <option *ngFor="let c of cultures" [ngValue]="c.id">{{ c.name }}</option>
+      </select>
       <div *ngIf="blogForm.get('cultureId')?.invalid && blogForm.get('cultureId')?.touched" class="error-message">
         Culture is required
       </div>

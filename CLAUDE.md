@@ -47,7 +47,8 @@ Project dependency chain (top depends on bottom):
   AI exercise search goes through `IAiService`, implemented by `OpenAIService` (Assistants API + vector store) and
   `DeepSeekService` (chat completions with the exercise list in the prompt); `AI:Provider` (`OpenAI`/`DeepSeek`) picks one
   per request. Shared prompt rules live in `OpenAI/ExerciseAiPrompt.cs`.
-  Background work runs through `ConsumeScopedServiceHostedService` → `IScopedProcessingService`.
+  Push reminders run in `Notification/PushReminderBackgroundService` (a `BackgroundService`, once a minute), which
+  creates a scope and calls `IPushReminderManager.SendDueRemindersAsync`; texts come from `IPushMessageLocalizer`.
   Controllers never use `TrainingDayContext` directly; they call a manager.
   Managers never return or accept EF entities: they map entity ↔ domain model (`<Feature>/Models/*Model`, mappers in
   `Services/Mapping/`), and controllers map domain model ↔ API DTO in `Server/Mapper/`.

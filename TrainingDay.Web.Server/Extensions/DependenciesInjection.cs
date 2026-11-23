@@ -85,7 +85,7 @@ public static class DependenciesInjection
         services.AddScoped<ISocialWorkoutManager, SocialWorkoutManager>();
         services.AddScoped<IUserRepoManager, UserRepoManager>();
         services.AddScoped<IFirebaseService, FirebaseService>();
-        services.AddScoped<IStringLocalizer, StringLocalizerService>();
+        services.AddSingleton<IPushMessageLocalizer, PushMessageLocalizer>();
         // The provider is read per resolution, so switching "AI:Provider" in appsettings takes effect without a restart.
         services.AddSingleton<OpenAIService>();
         services.AddSingleton<DeepSeekService>();
@@ -106,8 +106,8 @@ public static class DependenciesInjection
             Credential = GetFirebaseCredential(configuration)
         });
 
-        services.AddHostedService<ConsumeScopedServiceHostedService>();
-        services.AddScoped<IScopedProcessingService, ScopedProcessingService>();
+        services.AddHostedService<PushReminderBackgroundService>();
+        services.AddScoped<IPushReminderManager, PushReminderManager>();
     }
 
     /// <summary>

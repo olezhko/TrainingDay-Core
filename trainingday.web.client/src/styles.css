@@ -168,6 +168,135 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.8;
 }
 
+/* Tables in blog posts: the public page, the editor and the editor's preview */
+.html-wrapper-description table,
+.blog-content table,
+.NgxEditor table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  table-layout: fixed;
+}
+.html-wrapper-description th, .html-wrapper-description td,
+.blog-content th, .blog-content td,
+.NgxEditor th, .NgxEditor td {
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+  text-align: left;
+  position: relative;
+}
+.html-wrapper-description th, .blog-content th, .NgxEditor th {
+  background: #f3f4f6;
+  font-weight: 600;
+}
+.html-wrapper-description td p, .html-wrapper-description th p,
+.NgxEditor td p, .NgxEditor th p {
+  margin: 0;
+}
+/* Cell selection from prosemirror-tables */
+.NgxEditor .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 107, 53, 0.15);
+  pointer-events: none;
+}
+
+/* Table buttons in the blog editor toolbar (blog-editor-tables.ts) */
+.td-table-menu {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.td-table-menu__btn {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.td-table-menu__btn:hover:not(:disabled) { background: #f1f1f1; }
+.td-table-menu__btn:disabled { opacity: 0.4; cursor: default; }
+
+/* Font size / family classes written by the blog editor (blog-editor-schema.ts) */
+.td-fs-12 { font-size: 12px; }
+.td-fs-14 { font-size: 14px; }
+.td-fs-16 { font-size: 16px; }
+.td-fs-18 { font-size: 18px; }
+.td-fs-20 { font-size: 20px; }
+.td-fs-24 { font-size: 24px; }
+.td-fs-28 { font-size: 28px; }
+.td-fs-32 { font-size: 32px; }
+.td-fs-40 { font-size: 40px; }
+.td-ff-arial { font-family: Arial, Helvetica, sans-serif; }
+.td-ff-georgia { font-family: Georgia, serif; }
+.td-ff-times { font-family: "Times New Roman", Times, serif; }
+.td-ff-verdana { font-family: Verdana, Geneva, sans-serif; }
+.td-ff-trebuchet { font-family: "Trebuchet MS", Helvetica, sans-serif; }
+.td-ff-courier { font-family: "Courier New", Courier, monospace; }
+
+/* Colours, alignment and indentation written by the blog editor (blog-editor-schema.ts, COLOR_PRESETS) */
+.td-c-b60205 { color: #b60205; }
+.td-c-d93f0b { color: #d93f0b; }
+.td-c-fbca04 { color: #fbca04; }
+.td-c-0e8a16 { color: #0e8a16; }
+.td-c-006b75 { color: #006b75; }
+.td-c-1d76db { color: #1d76db; }
+.td-c-0052cc { color: #0052cc; }
+.td-c-5319e7 { color: #5319e7; }
+.td-c-e99695 { color: #e99695; }
+.td-c-f9d0c4 { color: #f9d0c4; }
+.td-c-fef2c0 { color: #fef2c0; }
+.td-c-c2e0c6 { color: #c2e0c6; }
+.td-c-bfdadc { color: #bfdadc; }
+.td-c-c5def5 { color: #c5def5; }
+.td-c-bfd4f2 { color: #bfd4f2; }
+.td-c-d4c5f9 { color: #d4c5f9; }
+.td-bg-b60205 { background-color: #b60205; }
+.td-bg-d93f0b { background-color: #d93f0b; }
+.td-bg-fbca04 { background-color: #fbca04; }
+.td-bg-0e8a16 { background-color: #0e8a16; }
+.td-bg-006b75 { background-color: #006b75; }
+.td-bg-1d76db { background-color: #1d76db; }
+.td-bg-0052cc { background-color: #0052cc; }
+.td-bg-5319e7 { background-color: #5319e7; }
+.td-bg-e99695 { background-color: #e99695; }
+.td-bg-f9d0c4 { background-color: #f9d0c4; }
+.td-bg-fef2c0 { background-color: #fef2c0; }
+.td-bg-c2e0c6 { background-color: #c2e0c6; }
+.td-bg-bfdadc { background-color: #bfdadc; }
+.td-bg-c5def5 { background-color: #c5def5; }
+.td-bg-bfd4f2 { background-color: #bfd4f2; }
+.td-bg-d4c5f9 { background-color: #d4c5f9; }
+/* !important: .html-wrapper-description p sets text-align: justify with a stronger selector */
+.td-align-center { text-align: center !important; }
+.td-align-right { text-align: right !important; }
+.td-align-justify { text-align: justify !important; }
+.td-indent-1 { margin-left: 40px; }
+.td-indent-2 { margin-left: 80px; }
+.td-indent-3 { margin-left: 120px; }
+.td-indent-4 { margin-left: 160px; }
+.td-indent-5 { margin-left: 200px; }
+.td-indent-6 { margin-left: 240px; }
+.td-indent-7 { margin-left: 280px; }
+.td-indent-8 { margin-left: 320px; }
+.td-indent-9 { margin-left: 360px; }
+.td-indent-10 { margin-left: 400px; }
+
+/* Font selects in the blog editor toolbar (blog-editor-formatting.ts) */
+.td-editor-select select {
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 0.8rem;
+  padding: 1px 4px;
+  margin: 0 2px;
+  cursor: pointer;
+}
+
 /* Legacy layout helpers */
 .horizontal-container {
   display: flex;

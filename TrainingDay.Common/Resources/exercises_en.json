@@ -1514,8 +1514,8 @@
   {
     "Name": "Dumbbell Tate Press",
     "Description": {
-      "StartPosition": "Sit on a flat bench with a dumbbell in each hand and rest one dumbbell on each knee. As you lie back on the bench, kick the dumbbells up into position over your chest, one at a time. Your forearms should be pronated (palms facing forward), and the sides of the dumbbells should be close together or touching. Spread your legs and plant your feet flat on the floor.",
-      "Execution": "Inhale as you flex your elbows and slowly lower the dumbbells down toward your chest. Hold the dumbbells over your chest for a count of two. Exhale as you flex your elbows and press the dumbbells back up to the starting position. Repeat.",
+      "StartPosition": "Grab a pair of dumbbells and lie flat on a standard weight bench with your feet planted firmly on the floor. Arm Placement: Press the dumbbells straight up over your chest so your arms are fully extended and perpendicular to the floor. Grip & Alignment: Rotate your wrists into a pronated (overhand) grip so your palms face forward (toward your feet). Bring the heads of the dumbbells together so they are touching, with your elbows flared out to the sides. Upper Body: Keep your shoulder blades retracted and pressed into the bench, and maintain a neutral spine with a slight natural arch in your lower back.",
+      "Execution": "The Descent (Eccentric): Inhale and slowly bend your elbows, lowering the dumbbells downward toward your mid-to-upper chest. Keep your elbows flared out to the sides and stationary in space—only your forearms should be moving. Keep the inner ends of the dumbbells close together (or lightly touching) as they travel down in a hinged arc. The Bottom Position: Lower the weights until the bottom ends of the dumbbells lightly touch (or hover just an inch above) your chest. Do not bounce the weights off your sternum or let your wrists collapse. The Press (Concentric): Exhale and forcefully extend your elbows to press the dumbbells back up along the exact same arc to the starting position. Lockout: Squeeze your triceps hard at the top with your arms fully extended before beginning the next repetition. Repeat.",
       "Advice": "Keep the movement of your upper arms to a minimum. Do not lock out your elbows at the top of the movement. Keep the dumbbells either close together or in contact with each other throughout the repetitions. Keeping them in contact can help you to maintain stability. When you have finished the Tate press, do not drop the dumbbells down by your sides. Instead, raise your knees and bring the dumbbells down onto your thighs. The weight of the dumbbells will help you to sit up. Do not allow the dumbbells to rest on your chest."
     },
     "MusclesString": "Triceps",
@@ -1870,5 +1870,245 @@
     "Tags": "CanDoAtHome,DatabaseExercise,ExerciseByReps",
     "DifficultLevel": 1,
     "CodeNum": 158
+  },
+  {
+    "Name": "Band Pull-Apart",
+    "Description": {
+      "StartPosition": "Stand tall with your feet at shoulder width. Hold a resistance band in front of your chest with straight arms and an overhand grip, hands about shoulder width apart.",
+      "Execution": "Pull the band apart by moving your hands out to the sides until the band touches your chest. Squeeze your shoulder blades together and hold for a second. Slowly return to the starting position.",
+      "Advice": "Keep your arms straight and your shoulders down, away from your ears. Do not arch your lower back. A narrower grip makes the exercise harder."
+    },
+    "MusclesString": "ShouldersBack,MiddleBack,Trapezium",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 160
+  },
+  {
+    "Name": "Resistance Band Bent-Over Row",
+    "Description": {
+      "StartPosition": "Stand on the middle of a resistance band with your feet at shoulder width and hold the ends. Bend your knees slightly and lean your torso forward to about 45 degrees, keeping your back straight. Let your arms hang down.",
+      "Execution": "Pull the band towards your lower ribs, driving your elbows back close to your body. Squeeze your shoulder blades at the top and hold for a second. Slowly lower your arms back to the starting position.",
+      "Advice": "Keep your back flat and your neck in line with your spine. Do not jerk the torso up to help the pull."
+    },
+    "MusclesString": "MiddleBack,WidestBack,Biceps",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 161
+  },
+  {
+    "Name": "Resistance Band Lat Pulldown",
+    "Description": {
+      "StartPosition": "Anchor a resistance band high above your head, for example on a door anchor or a pull-up bar. Kneel facing the anchor and hold the band with straight arms raised overhead.",
+      "Execution": "Pull the band down towards your upper chest, bringing your elbows down and back. Squeeze your back muscles at the bottom and hold for a second. Slowly let your arms return overhead.",
+      "Advice": "Keep your chest up and do not lean back too much. Think of pulling with your elbows, not your hands."
+    },
+    "MusclesString": "WidestBack,Biceps,MiddleBack",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 162
+  },
+  {
+    "Name": "Resistance Band Chest Press",
+    "Description": {
+      "StartPosition": "Anchor a resistance band at chest height behind you or wrap it around your upper back. Stand in a split stance facing away from the anchor and hold the ends at chest level, elbows bent and pointing back.",
+      "Execution": "Push your hands forward until your arms are fully extended in front of your chest. Hold for a second and squeeze your chest. Slowly return to the starting position.",
+      "Advice": "Keep your core tight and your wrists straight. Do not let the band pull your elbows too far back."
+    },
+    "MusclesString": "Chest,Triceps,ShouldersFront",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 163
+  },
+  {
+    "Name": "Resistance Band Chest Fly",
+    "Description": {
+      "StartPosition": "Anchor a resistance band at chest height behind you. Stand in a split stance facing away from the anchor and hold the ends with your arms spread out to the sides, elbows slightly bent.",
+      "Execution": "Bring your hands together in front of your chest in a wide arc, as if hugging a big tree. Squeeze your chest and hold for a second. Slowly open your arms back to the starting position.",
+      "Advice": "Keep the same slight bend in your elbows throughout the movement. Do not let your shoulders roll forward."
+    },
+    "MusclesString": "Chest,ShouldersFront",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 2,
+    "CodeNum": 164
+  },
+  {
+    "Name": "Resistance Band Overhead Press",
+    "Description": {
+      "StartPosition": "Stand on the middle of a resistance band with your feet at shoulder width. Hold the ends at shoulder level with your palms facing forward and your elbows bent under your hands.",
+      "Execution": "Press your hands straight up overhead until your arms are fully extended. Hold for a second. Slowly lower your hands back to shoulder level.",
+      "Advice": "Keep your core tight and do not arch your lower back. Do not lock your elbows hard at the top."
+    },
+    "MusclesString": "ShouldersFront,ShouldersMiddle,Triceps",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 165
+  },
+  {
+    "Name": "Resistance Band Lateral Raise",
+    "Description": {
+      "StartPosition": "Stand on the middle of a resistance band with your feet together or at hip width. Hold the ends at your sides with your palms facing your body and a slight bend in your elbows.",
+      "Execution": "Raise your arms out to the sides until your hands reach shoulder height. Hold for a second. Slowly lower your arms back to your sides.",
+      "Advice": "Lead the movement with your elbows and do not raise your hands above your shoulders. Do not swing your body."
+    },
+    "MusclesString": "ShouldersMiddle,Trapezium",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 166
+  },
+  {
+    "Name": "Resistance Band Face Pull",
+    "Description": {
+      "StartPosition": "Anchor a resistance band at face height. Stand facing the anchor and hold the band with an overhand grip, arms extended in front of you.",
+      "Execution": "Pull the band towards your face, moving your hands apart and your elbows out and high. Squeeze your shoulder blades together and hold for a second. Slowly return to the starting position.",
+      "Advice": "Keep your elbows at or above shoulder height. Finish with your hands next to your ears, not below your chin."
+    },
+    "MusclesString": "ShouldersBack,Trapezium,MiddleBack",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 2,
+    "CodeNum": 167
+  },
+  {
+    "Name": "Resistance Band Biceps Curl",
+    "Description": {
+      "StartPosition": "Stand on the middle of a resistance band with your feet at shoulder width. Hold the ends with your palms facing forward and your arms extended at your sides.",
+      "Execution": "Curl your hands up towards your shoulders, keeping your elbows close to your body. Squeeze your biceps at the top and hold for a second. Slowly lower your hands back down.",
+      "Advice": "Do not move your elbows forward or swing your body. Lower the band under control."
+    },
+    "MusclesString": "Biceps,Forearm",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 168
+  },
+  {
+    "Name": "Resistance Band Overhead Triceps Extension",
+    "Description": {
+      "StartPosition": "Stand on one end of a resistance band, in a split stance, with the band running up behind your back. Hold the other end with both hands behind your head, elbows bent and pointing up.",
+      "Execution": "Straighten your arms overhead by moving only your forearms. Hold for a second at the top. Slowly bend your elbows back to the starting position.",
+      "Advice": "Keep your elbows close to your head and pointing forward. Do not arch your lower back."
+    },
+    "MusclesString": "Triceps",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 169
+  },
+  {
+    "Name": "Resistance Band Triceps Pushdown",
+    "Description": {
+      "StartPosition": "Anchor a resistance band high above your head. Stand facing the anchor and hold the band with both hands, elbows bent at about 90 degrees and pressed to your sides.",
+      "Execution": "Push the band down until your arms are fully straight. Squeeze your triceps and hold for a second. Slowly let your forearms come back up.",
+      "Advice": "Keep your elbows fixed at your sides; only your forearms move. Do not lean over the band."
+    },
+    "MusclesString": "Triceps",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 170
+  },
+  {
+    "Name": "Resistance Band Squat",
+    "Description": {
+      "StartPosition": "Stand on the middle of a resistance band with your feet at shoulder width. Hold the ends at shoulder level with your elbows bent so the band is tight.",
+      "Execution": "Push your hips back and bend your knees to lower into a squat until your thighs are about parallel to the floor. Push through your heels to stand back up.",
+      "Advice": "Keep your back straight and your chest up. Your knees should follow the direction of your toes and not cave in."
+    },
+    "MusclesString": "Quadriceps,Buttocks,Thighs",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 171
+  },
+  {
+    "Name": "Banded Glute Bridge",
+    "Description": {
+      "StartPosition": "Lie on your back with your knees bent and your feet flat on the floor at hip width. Place a loop resistance band just above your knees.",
+      "Execution": "Push through your heels and lift your hips until your body forms a straight line from shoulders to knees, pushing your knees out against the band. Squeeze your glutes and hold for a second. Slowly lower your hips back down.",
+      "Advice": "Do not overarch your lower back at the top. Keep your knees in line with your feet and do not let the band pull them together."
+    },
+    "MusclesString": "Buttocks,Thighs,LowerBack",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 172
+  },
+  {
+    "Name": "Banded Lateral Walk",
+    "Description": {
+      "StartPosition": "Place a loop resistance band just above your knees or around your ankles. Stand with your feet at hip width, bend your knees slightly and push your hips back into a quarter squat.",
+      "Execution": "Step to the side with one foot, then follow with the other foot, keeping tension on the band. Take the set number of steps in one direction, then walk back the other way.",
+      "Advice": "Stay low and keep your torso still. Do not let your feet come together completely between steps."
+    },
+    "MusclesString": "Buttocks,Thighs",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 173
+  },
+  {
+    "Name": "Banded Clamshell",
+    "Description": {
+      "StartPosition": "Lie on your side with a loop resistance band just above your knees. Bend your hips and knees to about 45 degrees with your feet together and rest your head on your lower arm.",
+      "Execution": "Keeping your feet together, lift your top knee as high as you can without rotating your pelvis. Hold for a second. Slowly lower your knee. Do all repetitions, then switch sides.",
+      "Advice": "Keep your hips stacked on top of each other and do not roll backwards. Move slowly and feel the side of your glutes working."
+    },
+    "MusclesString": "Buttocks",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 174
+  },
+  {
+    "Name": "Resistance Band Romanian Deadlift",
+    "Description": {
+      "StartPosition": "Stand on the middle of a resistance band with your feet at hip width. Hold the ends in front of your thighs with straight arms and a slight bend in your knees.",
+      "Execution": "Push your hips back and lower your torso, keeping your back straight, until you feel a stretch in the back of your thighs. Squeeze your glutes and drive your hips forward to stand back up.",
+      "Advice": "Keep the band close to your legs and your back flat. The movement comes from the hips, not from bending the knees."
+    },
+    "MusclesString": "Thighs,Buttocks,LowerBack",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 2,
+    "CodeNum": 175
+  },
+  {
+    "Name": "Resistance Band Glute Kickback",
+    "Description": {
+      "StartPosition": "Get on all fours with your hands under your shoulders and your knees under your hips. Loop a resistance band around your feet or hold its ends under your hands and put one foot into the band.",
+      "Execution": "Push one leg back and up until it is in line with your body, squeezing your glutes. Hold for a second. Slowly bring your knee back under your hip. Do all repetitions, then switch legs.",
+      "Advice": "Do not arch your lower back or rotate your pelvis. Keep your core tight."
+    },
+    "MusclesString": "Buttocks,Thighs",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 176
+  },
+  {
+    "Name": "Resistance Band Pallof Press",
+    "Description": {
+      "StartPosition": "Anchor a resistance band at chest height. Stand side-on to the anchor with your feet at shoulder width and hold the band with both hands at the middle of your chest.",
+      "Execution": "Press your hands straight forward until your arms are fully extended, resisting the pull of the band to the side. Hold for two seconds. Slowly bring your hands back to your chest. Do all repetitions, then switch sides.",
+      "Advice": "Do not let your torso rotate towards the anchor. Keep your hips and shoulders square and your core braced."
+    },
+    "MusclesString": "Abdominal",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 2,
+    "CodeNum": 177
+  },
+  {
+    "Name": "Resistance Band Woodchopper",
+    "Description": {
+      "StartPosition": "Anchor a resistance band high on one side of you. Stand side-on to the anchor with your feet wider than shoulder width and hold the band with both hands above your shoulder, arms extended.",
+      "Execution": "Pull the band diagonally down and across your body towards the opposite hip, rotating your torso and pivoting on your back foot. Slowly return to the starting position. Do all repetitions, then switch sides.",
+      "Advice": "Keep your arms almost straight; the rotation comes from your core. Control the band on the way back."
+    },
+    "MusclesString": "Abdominal,ShouldersFront",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 2,
+    "CodeNum": 178
+  },
+  {
+    "Name": "Resistance Band Calf Press",
+    "Description": {
+      "StartPosition": "Sit on the floor with your legs straight in front of you. Loop a resistance band around the balls of your feet and hold the ends with your hands, keeping the band tight.",
+      "Execution": "Point your toes forward, pushing against the band as far as you can. Hold for a second. Slowly bring your toes back towards you.",
+      "Advice": "Keep your knees straight and your back upright. Move through the full range of motion slowly."
+    },
+    "MusclesString": "Caviar,ShinCamboloid",
+    "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 179
   }
 ]

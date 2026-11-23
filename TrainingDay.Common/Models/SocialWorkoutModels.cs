@@ -26,6 +26,7 @@ public class SocialWorkoutDto
     public List<SocialWorkoutExerciseDto> CustomExercises { get; set; } = new();
     public int LikesCount { get; set; }
     public bool LikedByMe { get; set; }
+    public int AddedToWorkoutsCount { get; set; }
 }
 
 public class ShareSocialWorkoutRequest

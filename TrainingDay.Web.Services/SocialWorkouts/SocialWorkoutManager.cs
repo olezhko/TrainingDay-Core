@@ -71,9 +71,11 @@ public class SocialWorkoutManager(TrainingDayContext context, UserManager<Mobile
         // Project likes as a count and a flag instead of including them: a second collection Include
         // multiplies every exercise row by every like.
         var rows = await context.SocialWorkouts.AsNoTracking()
-            .OrderByDescending(item => item.Date)
-            .ThenByDescending(item => item.Likes.Count)
-            .ThenByDescending(item => item.Id)
+            // Newest month first; within a month, most liked first, then newest.
+            .OrderByDescending(item => item.Date.Year)
+            .ThenByDescending(item => item.Date.Month)
+            .ThenByDescending(item => item.AddedToWorkoutsCount)
+            .ThenByDescending(item => item.Date)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .Select(item => new
@@ -134,6 +136,24 @@ public class SocialWorkoutManager(TrainingDayContext context, UserManager<Mobile
         return Result.Success();
     }
 
+    public async Task<Result<int>> RegisterAddedToWorkoutsAsync(int socialWorkoutId, CancellationToken token)
+    {
+        // Atomic UPDATE ... SET x = x + 1, so concurrent clicks are not lost.
+        var updated = await context.SocialWorkouts
+            .Where(item => item.Id == socialWorkoutId)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(item => item.AddedToWorkoutsCount, item => (item.AddedToWorkoutsCount ?? 0) + 1), token);
+
+        if (updated == 0)
+        {
+            return SocialWorkoutErrors.NotFound;
+        }
+
+        return await context.SocialWorkouts.AsNoTracking()
+            .Where(item => item.Id == socialWorkoutId)
+            .Select(item => item.AddedToWorkoutsCount ?? 0)
+            .FirstAsync(token);
+    }
+
     private static string GenerateDefaultNickname() => $"User_{Random.Shared.Next(0, 10001)}";
 
     private static SocialWorkoutDto MapToDto(SocialWorkout workout, IEnumerable<SocialWorkoutExercise> exercises, int likesCount, bool likedByMe) => new()
@@ -146,6 +166,7 @@ public class SocialWorkoutManager(TrainingDayContext context, UserManager<Mobile
         Duration = workout.Duration,
         LikesCount = likesCount,
         LikedByMe = likedByMe,
+        AddedToWorkoutsCount = workout.AddedToWorkoutsCount ?? 0,
         BaseExercises = exercises
             .Where(item => item.CodeNum > 0)
             .OrderBy(item => item.OrderNumber)

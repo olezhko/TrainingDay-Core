@@ -72,4 +72,14 @@ public class SocialWorkoutsController(ISocialWorkoutManager manager, IAccountMan
         var result = await manager.UnlikeAsync(userId.Value, id, token);
         return result.IsSuccess ? Ok() : this.Problem(result.Error);
     }
+
+    /// <summary>Records one 'Add To My Workouts' click. Returns the new click count.</summary>
+    [HttpPost("{id:int}/added-to-workouts")]
+    [AllowAnonymous]
+    [EnableRateLimiting(RateLimitingExtensions.AddToWorkoutsPolicy)]
+    public async Task<IActionResult> RegisterAddedToWorkoutsAsync([FromRoute] int id, CancellationToken token)
+    {
+        var result = await manager.RegisterAddedToWorkoutsAsync(id, token);
+        return result.IsSuccess ? Ok(result.Value) : this.Problem(result.Error);
+    }
 }

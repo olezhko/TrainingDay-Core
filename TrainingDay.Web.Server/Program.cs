@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.IdentityModel.Tokens;
 using Serilog;
 using System.Text;
@@ -25,7 +26,10 @@ try
     builder.Logging.AddSerilog(logger);
 
     var conString = builder.Configuration.GetConnectionString("DefaultConnection");
-    builder.Services.AddDbContext<TrainingDayContext>(options => options.UseMySQL(conString));
+    builder.Services.AddDbContext<TrainingDayContext>(options => options
+        .UseMySQL(conString)
+        // Production runs MariaDB, which rejects the provider's GET_LOCK(..., -1) migrations lock.
+        .ReplaceService<IHistoryRepository, MariaDbCompatibleHistoryRepository>());
 
     // Credentials (the auth cookie) are allowed, so only our own site may call the API from a browser.
     // The mobile app sends no Origin header and is not affected.

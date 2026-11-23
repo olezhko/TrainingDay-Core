@@ -73,7 +73,7 @@ public class BlogPostsManager(TrainingDayContext context, ILogger<BlogPostsManag
 
                 foreach (var token in tokens)
                 {
-                    await scopedFirebase.SendMessage(token, "New Blog", message, PushNotificationItem.BlogType, null);
+                    await scopedFirebase.SendMessageAsync(token, "New Blog", message, PushNotificationItem.BlogType, null);
                 }
             }
             catch (Exception e)

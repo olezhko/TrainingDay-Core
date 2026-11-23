@@ -37,6 +37,8 @@ export class LoginComponent {
 
   submit(): void {
     if (this.form.invalid) return;
+    // Browsers only offer to save the password if the field is type="password" when the form is sent.
+    this.showPassword.set(false);
     this.loading.set(true);
     this.errorMessage.set('');
     const { email, password } = this.form.value;

@@ -4,7 +4,8 @@ using Microsoft.Extensions.Logging;
 
 namespace TrainingDay.Web.Services.Notification;
 
-public class ConsumeScopedServiceHostedService(IServiceProvider provider, ILogger<ConsumeScopedServiceHostedService> logger) : BackgroundService
+/// <summary>Once a minute, sends the weight and workout push reminders that have become due.</summary>
+public class PushReminderBackgroundService(IServiceProvider provider, ILogger<PushReminderBackgroundService> logger) : BackgroundService
 {
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(1);
 
@@ -19,15 +20,16 @@ public class ConsumeScopedServiceHostedService(IServiceProvider provider, ILogge
             var nowUtc = DateTime.UtcNow;
             try
             {
+                // The manager uses scoped services (DbContext), so it gets a new scope for each run.
                 using var scope = provider.CreateScope();
-                var scopedProcessingService = scope.ServiceProvider.GetRequiredService<IScopedProcessingService>();
+                var reminderManager = scope.ServiceProvider.GetRequiredService<IPushReminderManager>();
 
-                await scopedProcessingService.DoWork(lastRunUtc, nowUtc, stoppingToken);
+                await reminderManager.SendDueRemindersAsync(lastRunUtc, nowUtc, stoppingToken);
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
                 // An unhandled exception here would stop the whole host.
-                logger.LogError(e, "Notification run failed");
+                logger.LogError(e, "Push reminder run failed");
             }
 
             lastRunUtc = nowUtc;

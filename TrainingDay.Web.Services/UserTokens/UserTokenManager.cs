@@ -40,20 +40,26 @@ public class UserTokenManager(TrainingDayContext context, ILogger<UserTokenManag
             .ToListAsync(token);
     }
 
-    public async Task RemoveNotExistToken(MobileToken token)
+    public async Task RemoveUnregisteredTokenAsync(int tokenId, CancellationToken token)
     {
+        var mobileToken = await context.MobileTokens.FirstOrDefaultAsync(item => item.Id == tokenId, token);
+        if (mobileToken is null)
+        {
+            return;
+        }
+
         // Only the device link goes away; the user account and its synced data are kept.
-        UserMobileToken userToken = await context.UserTokens.FirstOrDefaultAsync(item => item.TokenId == token.Id);
+        var userToken = await context.UserTokens.FirstOrDefaultAsync(item => item.TokenId == tokenId, token);
         if (userToken != null)
         {
             logger.LogInformation($"Remove UserToken {userToken.Id}");
             context.UserTokens.Remove(userToken);
         }
 
-        context.MobileTokens.Remove(token);
-        logger.LogInformation($"Remove MobileToken {token.Token} {token.Id}");
+        context.MobileTokens.Remove(mobileToken);
+        logger.LogInformation($"Remove MobileToken {mobileToken.Token} {mobileToken.Id}");
 
-        await context.SaveChangesAsync();
+        await context.SaveChangesAsync(token);
     }
 
     public async Task<Result> ConnectTokenUser(MobileUserToken repo, CancellationToken token)

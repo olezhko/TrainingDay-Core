@@ -21,6 +21,15 @@ public interface IMobileTokenManager
     /// <summary>Returns the removed token. Fails with <see cref="MobileTokenErrors.NotFound"/>.</summary>
     Task<Result<MobileTokenModel>> DeleteAsync(string mobileToken, CancellationToken token);
 
+    /// <summary>The distinct UTC offsets ("+03:00", ...) of all registered devices.</summary>
+    Task<IReadOnlyList<string>> GetZonesAsync(CancellationToken token);
+
+    /// <summary>Devices in <paramref name="zones"/> with no weight entry after <paramref name="sinceUtc"/>.</summary>
+    Task<IReadOnlyList<MobileTokenModel>> GetWithoutWeightSinceAsync(IReadOnlyCollection<string> zones, DateTime sinceUtc, CancellationToken token);
+
+    /// <summary>Devices in <paramref name="zones"/> with no workout after <paramref name="sinceUtc"/>.</summary>
+    Task<IReadOnlyList<MobileTokenModel>> GetWithoutWorkoutSinceAsync(IReadOnlyCollection<string> zones, DateTime sinceUtc, CancellationToken token);
+
     /// <summary>Removes tokens that never reported a last-seen time.</summary>
     Task RemoveUnusedAsync(CancellationToken token);
 }
