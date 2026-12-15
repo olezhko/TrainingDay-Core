@@ -2110,5 +2110,125 @@
     "Tags": "ExerciseByReps,ResistanceBandExist,DatabaseExercise",
     "DifficultLevel": 1,
     "CodeNum": 179
+  },
+  {
+    "Name": "Chair Sit-to-Stand",
+    "Description": {
+      "StartPosition": "Sit near the front edge of a sturdy chair without wheels, with its back against a wall. Place your feet flat on the floor, hip-width apart, slightly behind your knees. Cross your arms over your chest or rest your hands on your thighs.",
+      "Execution": "Lean your chest slightly forward. Push through your heels and stand up fully. Pause for a moment. Slowly sit back down, lowering yourself with control. Repeat.",
+      "Advice": "If standing up is hard, push off the armrests or your thighs with your hands. Don't drop into the chair; lower yourself slowly. Keep your knees in line with your toes."
+    },
+    "MusclesString": "Quadriceps,Buttocks,Thighs",
+    "Tags": "ExerciseByReps,CanDoAtHome,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 180
+  },
+  {
+    "Name": "Wall Push-up",
+    "Description": {
+      "StartPosition": "Stand facing a wall, about one arm's length away. Place your palms on the wall at shoulder height and a little wider than your shoulders. Keep your feet hip-width apart.",
+      "Execution": "Bend your elbows and slowly bring your chest toward the wall. Keep your body straight from head to heels. Push back to the starting position. Repeat.",
+      "Advice": "The closer you stand to the wall, the easier it is. Don't let your hips sag or stick out. Wear shoes or stand on a non-slip floor."
+    },
+    "MusclesString": "Chest,Triceps,ShouldersFront",
+    "Tags": "ExerciseByReps,CanDoAtHome,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 181
+  },
+  {
+    "Name": "Seated Marching",
+    "Description": {
+      "StartPosition": "Sit up straight on a sturdy chair, away from the backrest. Place your feet flat on the floor and hold the sides of the seat.",
+      "Execution": "Lift your right knee as high as is comfortable. Lower it. Lift your left knee. Keep alternating at a steady pace, like marching. Each lift counts as one repetition.",
+      "Advice": "Keep your back straight and don't lean back. Breathe evenly. To make it harder, swing your arms as you march."
+    },
+    "MusclesString": "Abdominal,Quadriceps,Cardio",
+    "Tags": "ExerciseByReps,CanDoAtHome,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 182
+  },
+  {
+    "Name": "Seated Knee Extension",
+    "Description": {
+      "StartPosition": "Sit up straight on a sturdy chair with your feet flat on the floor. Hold the sides of the seat.",
+      "Execution": "Slowly straighten your right leg until it is level with the seat. Hold for two seconds. Slowly lower your foot back to the floor. Do all repetitions with one leg, then switch to the other leg.",
+      "Advice": "Don't lock your knee hard at the top. Move slowly without swinging. If your knee hurts, straighten it only part of the way."
+    },
+    "MusclesString": "Quadriceps",
+    "Tags": "ExerciseByReps,CanDoAtHome,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 183
+  },
+  {
+    "Name": "Standing Side Leg Raise",
+    "Description": {
+      "StartPosition": "Stand behind a sturdy chair and hold its back with both hands. Stand up straight with your feet together.",
+      "Execution": "Slowly lift your right leg out to the side, keeping it straight and your toes pointing forward. Hold for a second. Slowly lower it. Do all repetitions with one leg, then switch to the other leg.",
+      "Advice": "Keep holding the chair the whole time. Don't lean your body to the side; a small lift done upright is better than a high one. Keep your standing knee slightly soft."
+    },
+    "MusclesString": "Buttocks,Thighs",
+    "Tags": "ExerciseByReps,CanDoAtHome,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 184
+  },
+  {
+    "Name": "Toe Raises",
+    "Description": {
+      "StartPosition": "Stand behind a sturdy chair and hold its back with both hands. Feet hip-width apart, weight evenly on both feet.",
+      "Execution": "Lift your toes and the front of your feet off the floor, keeping your heels down. Hold for a second. Slowly lower your toes. Repeat.",
+      "Advice": "Keep holding the chair, and don't lean back or push your hips back. This exercise strengthens the shins and helps prevent tripping."
+    },
+    "MusclesString": "ShinAnteriorTibialis",
+    "Tags": "ExerciseByReps,CanDoAtHome,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 185
+  },
+  {
+    "Name": "Heel-to-Toe Walk",
+    "Description": {
+      "StartPosition": "Stand next to a wall or a kitchen counter so you can touch it with one hand. Stand up straight and look ahead, not at your feet.",
+      "Execution": "Step forward, placing the heel of one foot right in front of the toes of the other foot. Step with the other foot the same way. Walk in a straight line along the wall for about 10 steps. Turn around carefully and walk back. Keep going until the time is up.",
+      "Advice": "Touch the wall lightly whenever you need to. Walk slowly; balance matters more than speed. If you feel dizzy, stop and hold on."
+    },
+    "MusclesString": "Caviar,Abdominal",
+    "Tags": "ExerciseByTime,CanDoAtHome,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 186
+  },
+  {
+    "Name": "Single-Leg Stand",
+    "Description": {
+      "StartPosition": "Stand behind a sturdy chair and hold its back with both hands. Stand up straight with your feet hip-width apart.",
+      "Execution": "Shift your weight onto your left leg. Lift your right foot a little off the floor. Hold for 20 seconds. Lower your foot and switch legs. Keep alternating until the time is up.",
+      "Advice": "Hold the chair with both hands at first. As it gets easier, hold with one hand, then just one finger. Look at a fixed point ahead to keep your balance."
+    },
+    "MusclesString": "Buttocks,Caviar,Abdominal",
+    "Tags": "ExerciseByTime,CanDoAtHome,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 187
+  },
+  {
+    "Name": "Seated Hamstring Stretch",
+    "Description": {
+      "StartPosition": "Sit near the front edge of a sturdy chair. Straighten your right leg in front of you with the heel on the floor and toes pointing up. Keep your left foot flat on the floor.",
+      "Execution": "Place your hands on your left thigh. Keeping your back straight, lean forward from the hips until you feel a gentle stretch behind your right thigh. Hold for 30 seconds while breathing calmly. Sit up and switch legs.",
+      "Advice": "Don't round your back or reach for your toes. The stretch should feel gentle, never painful. Don't bounce."
+    },
+    "MusclesString": "Thighs,LowerBack",
+    "Tags": "ExerciseByTime,CanDoAtHome,Flexibility,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 188
+  },
+  {
+    "Name": "Standing Calf Stretch at Wall",
+    "Description": {
+      "StartPosition": "Stand facing a wall and place both hands on it at shoulder height. Step your right foot back about one step, keeping both feet pointing forward.",
+      "Execution": "Bend your front knee and keep your back leg straight with the heel pressed to the floor. Lean toward the wall until you feel a stretch in the back calf. Hold for 30 seconds while breathing calmly. Step back in and switch legs.",
+      "Advice": "Keep your back heel on the floor the whole time. Keep your hands on the wall for support. The stretch should feel gentle, never painful."
+    },
+    "MusclesString": "Caviar",
+    "Tags": "ExerciseByTime,CanDoAtHome,Flexibility,DatabaseExercise",
+    "DifficultLevel": 1,
+    "CodeNum": 189
   }
 ]

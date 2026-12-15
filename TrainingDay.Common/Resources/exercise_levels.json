@@ -175,5 +175,15 @@
   {"CodeNum": 176, "Beginner": {"Repetitions": 12}, "Medium": {"Repetitions": 15}, "Profi": {"Repetitions": 20}},
   {"CodeNum": 177, "Beginner": {"Repetitions": 10}, "Medium": {"Repetitions": 12}, "Profi": {"Repetitions": 15}},
   {"CodeNum": 178, "Beginner": {"Repetitions": 10}, "Medium": {"Repetitions": 12}, "Profi": {"Repetitions": 15}},
-  {"CodeNum": 179, "Beginner": {"Repetitions": 15}, "Medium": {"Repetitions": 20}, "Profi": {"Repetitions": 30}}
+  {"CodeNum": 179, "Beginner": {"Repetitions": 15}, "Medium": {"Repetitions": 20}, "Profi": {"Repetitions": 30}},
+  {"CodeNum": 180, "Beginner": {"Repetitions": 8}, "Medium": {"Repetitions": 12}, "Profi": {"Repetitions": 15}},
+  {"CodeNum": 181, "Beginner": {"Repetitions": 8}, "Medium": {"Repetitions": 12}, "Profi": {"Repetitions": 15}},
+  {"CodeNum": 182, "Beginner": {"Repetitions": 8}, "Medium": {"Repetitions": 12}, "Profi": {"Repetitions": 15}},
+  {"CodeNum": 183, "Beginner": {"Repetitions": 8}, "Medium": {"Repetitions": 12}, "Profi": {"Repetitions": 15}},
+  {"CodeNum": 184, "Beginner": {"Repetitions": 8}, "Medium": {"Repetitions": 12}, "Profi": {"Repetitions": 15}},
+  {"CodeNum": 185, "Beginner": {"Repetitions": 8}, "Medium": {"Repetitions": 12}, "Profi": {"Repetitions": 15}},
+  {"CodeNum": 186, "Beginner": {"Seconds": 30}, "Medium": {"Seconds": 60}, "Profi": {"Seconds": 90}},
+  {"CodeNum": 187, "Beginner": {"Seconds": 30}, "Medium": {"Seconds": 60}, "Profi": {"Seconds": 90}},
+  {"CodeNum": 188, "Beginner": {"Seconds": 30}, "Medium": {"Seconds": 45}, "Profi": {"Seconds": 60}},
+  {"CodeNum": 189, "Beginner": {"Seconds": 30}, "Medium": {"Seconds": 45}, "Profi": {"Seconds": 60}}
 ]
