@@ -88,15 +88,10 @@ public class PushReminderManager(
         }
     }
 
-    // The app sends signed offsets ("+03:00"); unsigned values ("03:00") may still be stored from older versions.
+    // New registrations are stored as "+03:00"; rows saved earlier may hold any format the app has sent.
     public static TimeSpan ParseOrDefault(string zone)
     {
-        if (DateTimeExtensions.TryParseZone(zone, out var result) || TimeSpan.TryParse(zone, out result))
-        {
-            return result;
-        }
-
-        return DefaultZone;
+        return DateTimeExtensions.TryParseClientZone(zone, out var result) ? result : DefaultZone;
     }
 
     /// <summary>

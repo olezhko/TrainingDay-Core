@@ -4,85 +4,83 @@ using Newtonsoft.Json;
 using TrainingDay.Common.Communication;
 using TrainingDay.Web.Data.Results;
 
-namespace TrainingDay.Web.Services.Firebase
+namespace TrainingDay.Web.Services.Firebase;
+
+public class FirebaseService(ILogger<FirebaseService> logger) : IFirebaseService
 {
-	public class FirebaseService : IFirebaseService
+    public async Task<Result> SendMessageAsync(string token, string title, string body, string type, PushNotificationItem pushData = null)
     {
-        private ILogger<FirebaseService> _logger;
-
-		public FirebaseService(ILogger<FirebaseService> logger)
+        if (string.IsNullOrWhiteSpace(token))
         {
-			_logger = logger;
+            logger.LogWarning($"SendNotification failed: token is null or empty. {type} {body}");
+            return FirebaseErrors.TokenEmpty;
         }
 
-        public async Task<Result> SendMessageAsync(string token, string title, string body, string type, PushNotificationItem pushData = null)
+        var data = new Dictionary<string, string>
         {
-	        var data = new Dictionary<string, string>
-	        {
-		        {nameof(title), title},
-		        {nameof(body), body},
-		        {nameof(type), type},
-                {nameof(pushData), JsonConvert.SerializeObject(pushData)}
-            };
+            {nameof(title), title},
+            {nameof(body), body},
+            {nameof(type), type},
+            {nameof(pushData), JsonConvert.SerializeObject(pushData)}
+        };
 
-            try
+        try
+        {
+            var message = new Message()
             {
-                var message = new Message()
+                Notification = new FirebaseAdmin.Messaging.Notification()
                 {
-                    Notification = new FirebaseAdmin.Messaging.Notification()
-                    {
-                        Title = title,
-                        Body = body,
-                    },
-                    Token = token,
-                    Data = data,
-                };
-                await FirebaseMessaging.DefaultInstance.SendAsync(message);
-
-                _logger.LogInformation($"SendNotification {token} {type} {body}");
-                return Result.Success();
-            }
-            catch (FirebaseMessagingException ex) when (ex.MessagingErrorCode is MessagingErrorCode.Unregistered or MessagingErrorCode.SenderIdMismatch)
-            {
-                return FirebaseErrors.TokenUnregistered;
-            }
-			catch (Exception exp)
-            {
-                _logger.LogError(exp.ToString());
-                return FirebaseErrors.SendFailed;
-            }
-        }
-
-        public async Task SendGroupMessageAsync(List<string> tokens, string title, string body, string type, PushNotificationItem pushData)
-        {
-	        var data = new Dictionary<string, string>
-	        {
-		        {nameof(title), title},
-		        {nameof(body), body},
-		        {nameof(type), type},
-                {nameof(pushData), JsonConvert.SerializeObject(pushData)}
+                    Title = title,
+                    Body = body,
+                },
+                Token = token,
+                Data = data,
             };
+            await FirebaseMessaging.DefaultInstance.SendAsync(message);
 
-	        try
-	        {
-		        var message = new MulticastMessage()
-		        {
-			        Notification = new FirebaseAdmin.Messaging.Notification()
-			        {
-				        Title = title,
-				        Body = body,
-			        },
-			        Tokens = tokens,
-			        Data = data,
-		        };
-		        await FirebaseMessaging.DefaultInstance.SendMulticastAsync(message);
+            logger.LogInformation($"SendNotification {token} {type} {body}");
+            return Result.Success();
+        }
+        catch (FirebaseMessagingException ex) when (ex.MessagingErrorCode is MessagingErrorCode.Unregistered or MessagingErrorCode.SenderIdMismatch)
+        {
+            return FirebaseErrors.TokenUnregistered;
+        }
+        catch (Exception exp)
+        {
+            logger.LogError(exp.ToString());
+            return FirebaseErrors.SendFailed;
+        }
+    }
 
-		        _logger.LogInformation($"SendNotification Group {type} {body}");
-	        }
-	        catch (Exception exp)
-	        {
-		        _logger.LogError(exp.ToString());
-	        }
-		}
+    public async Task SendGroupMessageAsync(List<string> tokens, string title, string body, string type, PushNotificationItem pushData)
+    {
+        var data = new Dictionary<string, string>
+        {
+            {nameof(title), title},
+            {nameof(body), body},
+            {nameof(type), type},
+            {nameof(pushData), JsonConvert.SerializeObject(pushData)}
+        };
+
+        try
+        {
+            var message = new MulticastMessage()
+            {
+                Notification = new FirebaseAdmin.Messaging.Notification()
+                {
+                    Title = title,
+                    Body = body,
+                },
+                Tokens = tokens,
+                Data = data,
+            };
+            await FirebaseMessaging.DefaultInstance.SendMulticastAsync(message);
+
+            logger.LogInformation($"SendNotification Group {type} {body}");
+        }
+        catch (Exception exp)
+        {
+            logger.LogError(exp.ToString());
+        }
     }
 }

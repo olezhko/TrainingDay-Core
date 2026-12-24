@@ -38,5 +38,37 @@ namespace TrainingDay.Web.Services.Tests.Extensions
 
             Assert.False(success);
         }
+
+        [Theory]
+        [InlineData("+03:00", "+03:00")]
+        [InlineData("03:00", "+03:00")]
+        [InlineData("03:00:00", "+03:00")]        // BaseUtcOffset.ToString()
+        [InlineData("-05:00:00", "-05:00")]
+        [InlineData("05:30:00", "+05:30")]
+        [InlineData("00:00:00", "+00:00")]
+        [InlineData("14:00:00", "+14:00")]
+        [InlineData("(UTC+03:00) Minsk", "+03:00")] // TimeZoneInfo.DisplayName
+        [InlineData("(UTC-03:30) Newfoundland", "-03:30")]
+        [InlineData("(UTC) Coordinated Universal Time", "+00:00")]
+        [InlineData("(GMT+02:00) Warsaw", "+02:00")]
+        public void ClientZones_AreNormalized(string input, string expected)
+        {
+            Assert.True(DateTimeExtensions.TryParseClientZone(input, out var offset));
+            Assert.Equal(expected, DateTimeExtensions.FormatZone(offset));
+        }
+
+        [Theory]
+        [InlineData("Moscow Standard Time")]
+        [InlineData("Europe/Minsk")]
+        [InlineData("3")]              // TimeSpan would read this as three days
+        [InlineData("23:00:00")]       // no such offset
+        [InlineData("(UTC+99:00) Nowhere")]
+        [InlineData(" ")]
+        [InlineData("")]
+        [InlineData(null)]
+        public void UnreadableClientZones_ShouldReturnFalse(string? input)
+        {
+            Assert.False(DateTimeExtensions.TryParseClientZone(input, out _));
+        }
     }
 }

@@ -7,19 +7,19 @@
   </PropertyGroup>
 
   <ItemGroup>
-<PackageReference Include="FirebaseAdmin" Version="2.4.0" />
-    <PackageReference Include="Google.Apis.YouTube.v3" Version="1.67.0.3343" />
-    <PackageReference Include="MailKit" Version="4.16.0" />
-    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" Version="10.0.12" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.12" />
-    <PackageReference Include="OpenAI-DotNet" Version="8.8.8" />
-    <PackageReference Include="RabbitMQ.Client" Version="6.8.1" />
-    <PackageReference Include="RestSharp" Version="114.0.0" />
-    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.2.1" />
-    <!-- Pinned above the 10.0.0 that MimeKit pulls in (GHSA-846f-f764-76mx, GHSA-2fmv-rv2c-59x7). -->
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+<PackageReference Include="FirebaseAdmin" />
+    <PackageReference Include="Google.Apis.YouTube.v3" />
+    <PackageReference Include="MailKit" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Localization.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="OpenAI-DotNet" />
+    <PackageReference Include="RabbitMQ.Client" />
+    <PackageReference Include="RestSharp" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" />
+    <!-- Direct reference only to raise the version MimeKit pulls in; see Directory.Packages.props. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 
   <ItemGroup>

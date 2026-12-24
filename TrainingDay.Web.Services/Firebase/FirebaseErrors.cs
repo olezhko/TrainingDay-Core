@@ -9,4 +9,9 @@ public static class FirebaseErrors
 
     /// <summary>Sending failed for another reason (quota, service unavailable, ...); the token may still be valid.</summary>
     public static readonly Error SendFailed = Error.Failure("Firebase.SendFailed", "The push notification could not be sent.");
+
+    /// <summary>
+    ///     Represents a failure indicating that the Firebase device token is null or empty.
+    /// </summary>
+    public static readonly Result TokenEmpty = Error.Failure("Firebase.TokenEmpty", "The device token is null or empty.");
 }

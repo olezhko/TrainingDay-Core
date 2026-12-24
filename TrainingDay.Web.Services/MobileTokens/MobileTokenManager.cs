@@ -1,18 +1,21 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using TrainingDay.Common.Communication;
 using TrainingDay.Web.Data.Results;
 using TrainingDay.Web.Database;
 using TrainingDay.Web.Entities;
+using TrainingDay.Web.Services.Extensions;
 using TrainingDay.Web.Services.Mapping;
 using TrainingDay.Web.Services.MobileTokens.Models;
 
 namespace TrainingDay.Web.Services.MobileTokens;
 
-public class MobileTokenManager(TrainingDayContext context) : IMobileTokenManager
+public class MobileTokenManager(TrainingDayContext context, ILogger<MobileTokenManager> logger) : IMobileTokenManager
 {
     public async Task RegisterAsync(FirebaseTokenDto firebaseToken, CancellationToken token)
     {
-        if (await TryUpdateExistingAsync(firebaseToken, token))
+        var zone = NormalizeZone(firebaseToken.Zone);
+        if (await TryUpdateExistingAsync(firebaseToken, zone, token))
         {
             return;
         }
@@ -20,7 +23,7 @@ public class MobileTokenManager(TrainingDayContext context) : IMobileTokenManage
         var added = context.MobileTokens.Add(new MobileToken
         {
             Token = firebaseToken.Token,
-            Zone = firebaseToken.Zone,
+            Zone = zone,
             Language = firebaseToken.Language,
             LastSend = DateTime.UtcNow
         });
@@ -33,14 +36,14 @@ public class MobileTokenManager(TrainingDayContext context) : IMobileTokenManage
         {
             // A concurrent request inserted the same token first (unique index on Token): update that row instead.
             added.State = EntityState.Detached;
-            if (!await TryUpdateExistingAsync(firebaseToken, token))
+            if (!await TryUpdateExistingAsync(firebaseToken, zone, token))
             {
                 throw;
             }
         }
     }
 
-    private async Task<bool> TryUpdateExistingAsync(FirebaseTokenDto firebaseToken, CancellationToken token)
+    private async Task<bool> TryUpdateExistingAsync(FirebaseTokenDto firebaseToken, string zone, CancellationToken token)
     {
         var existing = await context.MobileTokens.FirstOrDefaultAsync(item => item.Token == firebaseToken.Token, token);
         if (existing is null)
@@ -49,10 +52,22 @@ public class MobileTokenManager(TrainingDayContext context) : IMobileTokenManage
         }
 
         existing.Language = firebaseToken.Language;
-        existing.Zone = firebaseToken.Zone;
+        existing.Zone = zone;
         existing.LastSend = DateTime.UtcNow;
         await context.SaveChangesAsync(token);
         return true;
+    }
+
+    // App versions send the zone in different formats; store one. An unreadable value is kept as is, for diagnosis.
+    private string NormalizeZone(string zone)
+    {
+        if (DateTimeExtensions.TryParseClientZone(zone, out var offset))
+        {
+            return DateTimeExtensions.FormatZone(offset);
+        }
+
+        logger.LogWarning("Unreadable time zone {Zone} in a mobile token; reminders will use the default zone", zone);
+        return zone;
     }
 
     public async Task<Result> RecordActionAsync(MobileActionDto action, CancellationToken token)

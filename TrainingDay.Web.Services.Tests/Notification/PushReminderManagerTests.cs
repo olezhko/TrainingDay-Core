@@ -28,9 +28,11 @@ namespace TrainingDay.Web.Services.Tests.Notification
         [InlineData("-05:30", -5, -30)]
         [InlineData("+00:00", 0, 0)]
         [InlineData("03:00", 3, 0)]     // unsigned value from older app versions
+        [InlineData("-05:00:00", -5, 0)] // BaseUtcOffset.ToString()
+        [InlineData("(UTC-05:00) Eastern Time", -5, 0)] // TimeZoneInfo.DisplayName
         [InlineData("garbage", 3, 0)]   // falls back to the default zone
         [InlineData("", 3, 0)]
-        public void ParseOrDefault_ParsesSignedZones(string zone, int expectedHours, int expectedMinutes)
+        public void ParseOrDefault_ParsesStoredZones(string zone, int expectedHours, int expectedMinutes)
         {
             var result = PushReminderManager.ParseOrDefault(zone);
 
